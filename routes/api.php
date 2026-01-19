@@ -14,5 +14,5 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/document-requests', [DocumentRequestController::class, 'index']);
+Route::middleware(['api.key', 'throttle:10,1'])->get('/document-requests', [DocumentRequestController::class, 'index']);
 Route::middleware('throttle:5,1')->post('/document-requests', [DocumentRequestController::class, 'store']);
